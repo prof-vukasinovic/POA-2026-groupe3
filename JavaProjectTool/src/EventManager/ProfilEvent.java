@@ -2,7 +2,7 @@ package EventManager;
 
 import java.awt.Point;
 
-import Profil.Profil;
+import Menu.Profil.Profil;
 import SceneComponent.SceneComponent;
 import SceneComponent.Sprite;
 

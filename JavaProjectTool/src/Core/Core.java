@@ -1,9 +1,12 @@
 package Core;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+
 import Advancement.Advance;
 import Compilateur.Compilateur;
 import Input.Input;
-import Profil.Profil;
+import Menu.Menu;
 import Setting.InputConst;
 
 /*
@@ -18,8 +21,10 @@ public class Core
 	public int topLvl;
 	
 	public Advance advance;
-	public Profil profil;
+	public Menu menu;
 	public Compilateur compilateur;
+	
+	public CoreScene coreScene;
 	
 	public Core(Input input) 
 	{
@@ -29,8 +34,15 @@ public class Core
 		topLvl = Math.max(currentLvl, topLvl);
 		
 		advance = new Advance(this);
-		profil = new Profil(this, "Moi");
+		menu = new Menu(this);
 		compilateur = new Compilateur(this);
+		
+		coreScene = new CoreScene(this);
+		coreScene.SetScenes(
+				Arrays.asList(
+						CoreScene.Scene.MENU
+					)
+			);
 	}
 	
 	// Boucle de mise a jour

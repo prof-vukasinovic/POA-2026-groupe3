@@ -1,4 +1,4 @@
-package Profil;
+package Menu.Profil;
 
 import java.awt.Font;
 import java.awt.Point;
@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import AssetManager.Asset;
 import Core.Core;
 import EventManager.ProfilEvent;
+import Menu.Menu;
 import SceneComponent.*;
 
 public class Profil 
@@ -30,9 +31,19 @@ public class Profil
 	public Button ButtonPdp1;
 	public Button ButtonPdp2;
 	
-	public Profil(Core core, String name) 
+	private Menu menu;
+	
+	private Label nameLabel;
+
+	public Profil(Core core, String name)
+	{
+		this(core, name, null);
+	}
+
+	public Profil(Core core, String name, Menu menu) 
 	{
 		this.core = core;
+		this.menu = menu;
 		this.eventManager = new ProfilEvent(this);
 		this.name = name;
 		SetGrade(core.topLvl);
@@ -99,13 +110,19 @@ public class Profil
 		sceneStatistique.button.add(ButtonPdp2);
 		
 		// Label
-		sceneStatistique.label.add(new Label(new Point(10,40), "Name : " + name, new Font("Arial", Font.PLAIN, 20)));
+		nameLabel = new Label(new Point(10,40), "Name : " + name, new Font("Arial", Font.PLAIN, 20));
+		sceneStatistique.label.add(nameLabel);
 		sceneStatistique.label.add(new Label(new Point(10,70), "Grade : " + grade, new Font("Arial", Font.PLAIN, 20)));
 		sceneStatistique.label.add(new Label(new Point(10,100), "Hight Level : " + core.topLvl, new Font("Arial", Font.PLAIN, 20)));
 		sceneStatistique.label.add(new Label(new Point(10,130), "Description", new Font("Arial", Font.PLAIN, 20)));
 		
 		// Text
 		sceneStatistique.text.add(new TextArea(new Point(10,155), 280, 125, ""));
+		
+		Button loginButton = new Button(new Point(240,250), 50, 30, "X");
+		if (menu != null)
+			//	loginButton.AddEvent(() -> menu.ShowLogin());
+		sceneStatistique.button.add(loginButton);
 	}
 	
 	private void SetPdpScene() {
@@ -128,4 +145,10 @@ public class Profil
 		scenePdp.button.add(bRight);
 	}
 	
+	public void SetName(String name)
+	{
+		this.name = name;
+		nameLabel.ChangeLabel("Name : " + name);
+		currentScene = sceneIllustration;
+	}
 }

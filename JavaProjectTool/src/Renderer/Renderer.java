@@ -42,9 +42,10 @@ public class Renderer extends JPanel
          */
         CleanComponent(g2);
         
-        DrawAdvancement(g2);
-        DrawProfil(g2);
-        DrawCompilateur(g2);
+        for (SceneComponent scene : core.coreScene.GetScenes())
+        {
+            DrawScene(g2, scene);
+        }
         
     }
 	
@@ -53,21 +54,20 @@ public class Renderer extends JPanel
 	 */
 	private void CleanComponent(Graphics2D g2) 
 	{
-		for(Component c : this.getComponents().clone()) 
+		for(Component c : this.getComponents().clone())
 		{
-			// Advance
-			if(ComponentInScene(c, core.advance.scene))
-				continue;
-				
-			// Profil
-			if(ComponentInScene(c, core.profil.currentScene))
-				continue;
+			boolean componentIsActive = false;
+			for (SceneComponent scene : core.coreScene.GetScenes())
+			{
+				if (ComponentInScene(c, scene))
+				{
+					componentIsActive = true;
+					break;
+				}
+			}
 			
-			// Compilateur
-			if(ComponentInScene(c, core.compilateur.scene))
-				continue;
-			
-			this.remove(c);
+			if (!componentIsActive)
+				this.remove(c);
 		}
 	}
 	
@@ -126,35 +126,12 @@ public class Renderer extends JPanel
 		}
 	}
 
+	/*
+	 * Ajout d'un composant Swing au panneau.
+	 */
 	private void AddComponent(Component component)
 	{
 		this.add(component);
 		this.setComponentZOrder(component, 0);
-	}
-	
-
-	/*
-	 * Advancement
-	 */
-	private void DrawAdvancement(Graphics2D g2)
-	{
-		DrawScene(g2, core.advance.scene);
-		g2.drawString(String.valueOf(core.advance.score), 100, 600);
-	}
-	
-	/*
-	 * Profil
-	 */
-	private void DrawProfil(Graphics2D g2) {
-		DrawScene(g2, core.profil.currentScene);
-		
-	}
-	
-	/*
-	 * Compilateur
-	 */
-	private void DrawCompilateur(Graphics2D g2)
-	{
-		DrawScene(g2, core.compilateur.scene);
 	}
 }
