@@ -1,6 +1,15 @@
 package EventManager;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 import Menu.Menu;
+import Menu.Identifiant.Identifiant;
 import SceneComponent.SceneComponent;
 
 public class MenuEvent
@@ -23,6 +32,123 @@ public class MenuEvent
 	public Runnable ShowProfil()
 	{
 			return () -> menu.ShowProfil();
+	}
+
+	public Runnable ValidateIdentifiant()
+	{
+		return () ->
+		{
+			Identifiant identifiant = menu.identifiant;
+			String identification = identifiant.GetIdentification().trim();
+			String password = identifiant.GetPassword();
+
+			if (identification.isEmpty())
+			{
+				identifiant.SetErrorMessage("Veuillez saisir un identifiant.");
+				return;
+			}
+
+			if (password.isEmpty())
+			{
+				identifiant.SetErrorMessage("Veuillez saisir un mot de passe.");
+				return;
+			}
+
+			if (AccountIsValid(identification, password))
+			{
+				identifiant.SetErrorMessage("");
+				menu.ShowProfil(identification);
+			}
+			else
+			{
+				identifiant.SetErrorMessage("Identifiant ou mot de passe incorrect.");
+			}
+		};
+	}
+
+	private boolean AccountIsValid(String identification, String password)
+	{
+		InputStream resource = Identifiant.class.getResourceAsStream("secret.txt");
+		if (resource != null)
+		{
+			try (BufferedReader reader = new BufferedReader(
+				new InputStreamReader(resource, StandardCharsets.UTF_8)
+			))
+			{
+				if (ReadAccounts(reader, identification, password))
+					return true;
+			}
+			catch (IOException e)
+			{
+				menu.identifiant.SetErrorMessage("Impossible d'acceder au fichier des identifiants.");
+				return false;
+			}
+		}
+
+		Path accountFile = FindAccountFile();
+		if (accountFile == null)
+		{
+			menu.identifiant.SetErrorMessage("Le fichier secret.txt est introuvable.");
+			return false;
+		}
+
+		try (BufferedReader reader = Files.newBufferedReader(
+			accountFile,
+			StandardCharsets.UTF_8
+		))
+		{
+			return ReadAccounts(reader, identification, password);
+		}
+		catch (IOException e)
+		{
+			menu.identifiant.SetErrorMessage("Impossible d'acceder au fichier des identifiants.");
+			return false;
+		}
+	}
+
+	private boolean ReadAccounts(BufferedReader reader, String identification, String password)
+		throws IOException
+	{
+		String line;
+		while ((line = reader.readLine()) != null)
+		{
+			line = line.trim();
+			if (line.isEmpty())
+				continue;
+
+			String[] account = line.split("\\s+", 2);
+			if (account.length != 2)
+				continue;
+
+			String savedIdentification = account[0].trim();
+			String savedPassword = account[1].trim();
+
+			if (savedIdentification.equals(identification) &&
+				savedPassword.equals(password))
+				return true;
+		}
+
+		return false;
+	}
+
+	private Path FindAccountFile()
+	{
+		Path workingDirectory = Path.of(System.getProperty("user.dir"));
+		Path[] candidates =
+		{
+			workingDirectory.resolve("src").resolve("Menu").resolve("Identifiant").resolve("secret.txt"),
+			workingDirectory.resolve("JavaProjectTool").resolve("src").resolve("Menu").resolve("Identifiant").resolve("secret.txt"),
+			workingDirectory.resolve("Menu").resolve("Identifiant").resolve("secret.txt"),
+			workingDirectory.resolve("secret.txt")
+		};
+
+		for (Path candidate : candidates)
+		{
+			if (Files.exists(candidate))
+				return candidate;
+		}
+
+		return null;
 	}
 
 	/*

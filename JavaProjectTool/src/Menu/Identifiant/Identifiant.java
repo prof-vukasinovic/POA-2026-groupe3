@@ -3,6 +3,7 @@ package Menu.Identifiant;
 import java.awt.Font;
 import java.awt.Point;
 
+import EventManager.MenuEvent;
 import Menu.Menu;
 import SceneComponent.Button;
 import SceneComponent.Label;
@@ -16,12 +17,14 @@ public class Identifiant
 	private TextArea identificationInput;
 	private PasswordArea passwordInput;
 	private Label errorLabel;
+	private MenuEvent eventManager;
 
 	public SceneComponent scene;
 
 	public Identifiant(Menu menu)
 	{
 		this.menu = menu;
+		this.eventManager = menu.eventManager;
 		this.scene = new SceneComponent();
 		SetScene();
 	}
@@ -58,27 +61,18 @@ public class Identifiant
 		scene.label.add(errorLabel);
 
 		Button valider = new Button(new Point(20, 270), 300, 50, "Valider");
-		valider.AddEvent(() ->
-		{
-			String identification = GetIdentification().trim();
-			String password = GetPassword();
-
-			if (identification.isEmpty())
-			{
-				errorLabel.ChangeLabel("Veuillez saisir un identifiant.");
-				return;
-			}
-
-			if (password.isEmpty())
-			{
-				errorLabel.ChangeLabel("Veuillez saisir un mot de passe.");
-				return;
-			}
-
-			errorLabel.ChangeLabel("");
-			menu.ShowProfil(identification);
-		});
+		valider.AddEvent(eventManager.ValidateIdentifiant());
 		scene.button.add(valider);
+	}
+
+	public Menu GetMenu()
+	{
+		return menu;
+	}
+
+	public void SetErrorMessage(String message)
+	{
+		errorLabel.ChangeLabel(message);
 	}
 
 	public String GetIdentification()

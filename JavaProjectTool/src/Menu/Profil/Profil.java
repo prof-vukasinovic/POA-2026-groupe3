@@ -113,7 +113,7 @@ public class Profil
 		
 		Button identifiantButton = new Button(new Point(240,250), 50, 30, "X");
 		if (menu != null)
-			identifiantButton.AddEvent(menu::ShowIdentifiant);
+			identifiantButton.AddEvent(menu.eventManager.ShowIdentifiant());
 		sceneStatistique.button.add(identifiantButton);
 	}
 	
