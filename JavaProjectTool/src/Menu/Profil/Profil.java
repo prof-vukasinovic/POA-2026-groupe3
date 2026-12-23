@@ -119,10 +119,10 @@ public class Profil
 		// Text
 		sceneStatistique.text.add(new TextArea(new Point(10,155), 280, 125, ""));
 		
-		Button loginButton = new Button(new Point(240,250), 50, 30, "X");
+		Button identifiantButton = new Button(new Point(240,250), 50, 30, "X");
 		if (menu != null)
-			//	loginButton.AddEvent(() -> menu.ShowLogin());
-		sceneStatistique.button.add(loginButton);
+			identifiantButton.AddEvent(menu::ShowIdentifiant);
+		sceneStatistique.button.add(identifiantButton);
 	}
 	
 	private void SetPdpScene() {
@@ -150,5 +150,17 @@ public class Profil
 		this.name = name;
 		nameLabel.ChangeLabel("Name : " + name);
 		currentScene = sceneIllustration;
+		if (menu != null)
+			menu.sceneMenu = currentScene;
+	}
+
+	public void ChangeCurrentScene(SceneComponent scene)
+	{
+		if (scene == null)
+			return;
+
+		currentScene = scene;
+		if (menu != null)
+			menu.sceneMenu = currentScene;
 	}
 }

@@ -19,7 +19,7 @@ public class ProfilEvent {
 	{
 		Runnable act = () -> 
 		{
-            profil.currentScene = scene;
+            profil.ChangeCurrentScene(scene);
         };
 		
 		return act;

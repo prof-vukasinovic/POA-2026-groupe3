@@ -11,15 +11,13 @@ public class MenuEvent
 		this.menu = menu;
 	}
 
-	public Runnable ShowLogin()
+	public Runnable ShowIdentifiant()
 	{
-		return null;
-		//	return () -> menu.ShowLogin();
+		return () -> menu.ShowIdentifiant();
 	}
 
 	public Runnable ShowProfil()
 	{
-		return null;
-		//	return () -> menu.ShowProfil();
+			return () -> menu.ShowProfil();
 	}
 }

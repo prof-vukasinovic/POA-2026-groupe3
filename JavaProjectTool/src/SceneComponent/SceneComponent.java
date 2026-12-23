@@ -12,6 +12,7 @@ public class SceneComponent
 	public ArrayList<Button> button;
 	public ArrayList<Label> label;
 	public ArrayList<TextArea> text;
+	public ArrayList<PasswordArea> password;
 	
 	public SceneComponent() 
 	{
@@ -19,6 +20,7 @@ public class SceneComponent
 		button = new ArrayList<Button>();
 		label = new ArrayList<Label>();
 		text = new ArrayList<TextArea>();
+		password = new ArrayList<PasswordArea>();
 	}
 	
 }

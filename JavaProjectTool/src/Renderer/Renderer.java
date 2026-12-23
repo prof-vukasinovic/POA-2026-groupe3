@@ -88,6 +88,11 @@ public class Renderer extends JPanel
 			if(c == t)
 				return true;
 		}
+		for(PasswordArea p : scene.password)
+		{
+			if(c == p)
+				return true;
+		}
 		
 		return false;
 	}
@@ -123,6 +128,11 @@ public class Renderer extends JPanel
 				AddComponent(t);
 			
 			draw.DrawText(g2, t);
+		}
+		for(PasswordArea p : scene.password)
+		{
+			if (p.getParent() != this)
+				AddComponent(p);
 		}
 	}
 
