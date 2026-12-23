@@ -3,10 +3,10 @@ package Core;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-import Advancement.Advance;
 import Compilateur.Compilateur;
 import Input.Input;
 import Menu.Menu;
+import Menu.Advancement.Advance;
 import Setting.InputConst;
 
 /*

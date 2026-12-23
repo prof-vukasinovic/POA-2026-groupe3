@@ -1,6 +1,6 @@
 package EventManager;
 
-import Advancement.Advance;
+import Menu.Advancement.Advance;
 
 public class AdvanceEvent {
 	

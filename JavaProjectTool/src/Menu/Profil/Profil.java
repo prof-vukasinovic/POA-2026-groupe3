@@ -6,15 +6,13 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
 import AssetManager.Asset;
-import Core.Core;
-import EventManager.ProfilEvent;
+import EventManager.MenuEvent;
 import Menu.Menu;
 import SceneComponent.*;
 
 public class Profil 
 {
-	private Core core;
-	private ProfilEvent eventManager;
+	private MenuEvent eventManager;
 	public SceneComponent currentScene;
 	
 	public String name;
@@ -35,18 +33,12 @@ public class Profil
 	
 	private Label nameLabel;
 
-	public Profil(Core core, String name)
+	public Profil(Menu menu) 
 	{
-		this(core, name, null);
-	}
-
-	public Profil(Core core, String name, Menu menu) 
-	{
-		this.core = core;
 		this.menu = menu;
-		this.eventManager = new ProfilEvent(this);
-		this.name = name;
-		SetGrade(core.topLvl);
+		this.eventManager = menu.eventManager;
+		this.name = "Moi";
+		SetGrade(menu.core.topLvl);
 		
 		// Default Pdp
 		this.listIm = new ArrayList<BufferedImage>();
@@ -113,7 +105,7 @@ public class Profil
 		nameLabel = new Label(new Point(10,40), "Name : " + name, new Font("Arial", Font.PLAIN, 20));
 		sceneStatistique.label.add(nameLabel);
 		sceneStatistique.label.add(new Label(new Point(10,70), "Grade : " + grade, new Font("Arial", Font.PLAIN, 20)));
-		sceneStatistique.label.add(new Label(new Point(10,100), "Hight Level : " + core.topLvl, new Font("Arial", Font.PLAIN, 20)));
+		sceneStatistique.label.add(new Label(new Point(10,100), "Hight Level : " + menu.core.topLvl, new Font("Arial", Font.PLAIN, 20)));
 		sceneStatistique.label.add(new Label(new Point(10,130), "Description", new Font("Arial", Font.PLAIN, 20)));
 		
 		// Text

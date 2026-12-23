@@ -1,4 +1,4 @@
-package Advancement;
+package Menu.Advancement;
 
 import SceneComponent.Button;
 

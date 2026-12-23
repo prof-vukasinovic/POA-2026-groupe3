@@ -1,9 +1,10 @@
 package Menu;
 
-import Advancement.Advance;
 import Core.Core;
+import EventManager.MenuEvent;
 import Menu.Identifiant.Identifiant;
 import Menu.Profil.Profil;
+import Menu.Advancement.Advance;
 import SceneComponent.SceneComponent;
 
 /*
@@ -12,8 +13,9 @@ import SceneComponent.SceneComponent;
  */
 public class Menu
 {
-	private Core core;
-	
+	public Core core;
+	public MenuEvent eventManager;
+
 	public SceneComponent sceneMenu;
 	
 	public Identifiant identifiant;
@@ -23,7 +25,9 @@ public class Menu
 	public Menu(Core core)
 	{
 		this.core = core;
-		this.profil = new Profil(core, "Moi", this);
+		this.eventManager = new MenuEvent(this);
+
+		this.profil = new Profil(this);
 		this.identifiant = new Identifiant(this);
 		this.sceneMenu = this.identifiant.scene;
 		
