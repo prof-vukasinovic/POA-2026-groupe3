@@ -27,6 +27,9 @@ public class Niveau
 	public ArrayList<Question> getQuestions() { return questions; }
 	public int getScore() { return score; }
 
+	// Remet le score à zéro pour rejouer le niveau
+	public void recommencer() { score = 0; }
+
 	// Ajoute un point si la réponse est juste
 	public boolean repondre(Question q, String reponse)
 	{
