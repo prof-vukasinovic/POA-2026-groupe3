@@ -10,140 +10,227 @@ import EventManager.MenuEvent;
 import Menu.Menu;
 import SceneComponent.*;
 
-public class Profil 
+public class Profil
 {
 	private MenuEvent eventManager;
 	public SceneComponent currentScene;
-	
+
 	public String name;
 	public String grade;
-	
-	private SceneComponent sceneIllustration;
-	private SceneComponent sceneStatistique;
-	private SceneComponent scenePdp;
-	
-	// Pdp ( Pdp = Photo de profil )
+
+	private SceneComponent sceneInitiale;
+	private SceneComponent sceneEdition;
+	private SceneComponent sceneSecurite;
+	private SceneComponent sceneOptions;
+
 	public ArrayList<BufferedImage> listIm;
 	private BufferedImage Pdp;
+
 	public Sprite SpritePdp;
 	public Button ButtonPdp1;
 	public Button ButtonPdp2;
-	
-	private Menu menu;
-	
-	private Label nameLabel;
 
-	public Profil(Menu menu) 
+	private Menu menu;
+	private Label nameLabel;
+	private TextArea descriptionInitiale;
+	private TextArea descriptionEdition;
+	private TextArea pseudoEdition;
+
+	public Profil(Menu menu)
 	{
 		this.menu = menu;
 		this.eventManager = menu.eventManager;
 		this.name = "Moi";
 		SetGrade(menu.core.topLvl);
-		
-		// Default Pdp
+
 		this.listIm = new ArrayList<BufferedImage>();
 		SetListImage();
-		
 		this.Pdp = listIm.get(0);
-		
-		this.sceneIllustration = new SceneComponent();
-		this.sceneStatistique = new SceneComponent();
-		this.scenePdp = new SceneComponent();
-		SetIllustrationScene();
-		SetStatistiqueScene();
-		SetPdpScene();
-		
-		currentScene = sceneIllustration;
+
+		this.sceneInitiale = new SceneComponent();
+		this.sceneEdition = new SceneComponent();
+		this.sceneSecurite = new SceneComponent();
+		this.sceneOptions = new SceneComponent();
+
+		SetInitialScene();
+		SetEditionScene();
+		SetSecuriteScene();
+		SetOptionsScene();
+
+		currentScene = sceneInitiale;
 	}
 
-	private void SetGrade(int TopLevel) 
+	private void SetGrade(int topLevel)
 	{
-		if(TopLevel < 0)
+		if (topLevel < 0)
 			this.grade = "Tricheur";
-		
-		else if(TopLevel < 5)
-			this.grade = "Débutant";
-		
-		
+		else if (topLevel < 5)
+			this.grade = "Debutant";
 		else
-			this.grade = "PôleEmploie";
-		
+			this.grade = "PoleEmploie";
 	}
-	
-	private void SetListImage() {
+
+	private void SetListImage()
+	{
 		listIm.add(Asset.GetIm("F1"));
 		listIm.add(Asset.GetIm("F2"));
 	}
-	
-	/*
-	 * Scene Creation
-	 */
-	private void SetIllustrationScene() 
+
+	private void AddTopBar(SceneComponent scene)
 	{
-		// Button
-		ButtonPdp1 = new Button(new Point(50,50), 200, 200, Pdp);
-		ButtonPdp1.AddEvent(eventManager.SwitchCurrentScene(sceneStatistique));
-		sceneIllustration.button.add(ButtonPdp1);
-		
+		Button buttonQuitter = new Button(new Point(20, 10), 70, 40, "X");
+		buttonQuitter.AddEvent(eventManager.ShowAdvance());
+		scene.button.add(buttonQuitter);
+
+		Button buttonAccueil = new Button(new Point(110, 10), 150, 40, "Accueil");
+		buttonAccueil.AddEvent(eventManager.SwitchCurrentScene(sceneInitiale));
+		scene.button.add(buttonAccueil);
+
+		Button buttonProfil = new Button(new Point(280, 10), 150, 40, "Profil");
+		buttonProfil.AddEvent(eventManager.SwitchCurrentScene(sceneEdition));
+		scene.button.add(buttonProfil);
+
+		Button buttonSecurite = new Button(new Point(450, 10), 150, 40, "Securite");
+		buttonSecurite.AddEvent(eventManager.SwitchCurrentScene(sceneSecurite));
+		scene.button.add(buttonSecurite);
+
+		Button buttonOptions = new Button(new Point(620, 10), 150, 40, "Options");
+		buttonOptions.AddEvent(eventManager.SwitchCurrentScene(sceneOptions));
+		scene.button.add(buttonOptions);
 	}
-	
-	private void SetStatistiqueScene() 
+
+	private void SetInitialScene()
 	{
-		// Sprite
-		sceneStatistique.sprite.add(new Sprite(new Point(0,0), 300, 300, Asset.GetIm("Yellow")));
-		
-		// Button
-		Button bX = new Button(new Point(0,0), 50, 30, "X");
-		bX.AddEvent(eventManager.SwitchCurrentScene(sceneIllustration));
-		sceneStatistique.button.add(bX);
-		
-		ButtonPdp2 = new Button(new Point(175,25), 100, 100, Pdp);
-		ButtonPdp2.AddEvent(eventManager.SwitchCurrentScene(scenePdp));
-		sceneStatistique.button.add(ButtonPdp2);
-		
-		// Label
-		nameLabel = new Label(new Point(10,40), "Name : " + name, new Font("Arial", Font.PLAIN, 20));
-		sceneStatistique.label.add(nameLabel);
-		sceneStatistique.label.add(new Label(new Point(10,70), "Grade : " + grade, new Font("Arial", Font.PLAIN, 20)));
-		sceneStatistique.label.add(new Label(new Point(10,100), "Hight Level : " + menu.core.topLvl, new Font("Arial", Font.PLAIN, 20)));
-		sceneStatistique.label.add(new Label(new Point(10,130), "Description", new Font("Arial", Font.PLAIN, 20)));
-		
-		// Text
-		sceneStatistique.text.add(new TextArea(new Point(10,155), 280, 125, ""));
-		
-		Button identifiantButton = new Button(new Point(240,250), 50, 30, "X");
-		if (menu != null)
-			identifiantButton.AddEvent(menu.eventManager.ShowAdvance());
-		sceneStatistique.button.add(identifiantButton);
+		AddTopBar(sceneInitiale);
+
+		ButtonPdp1 = new Button(new Point(50, 100), 400, 400, Pdp);
+		ButtonPdp1.AddEvent(eventManager.SwitchCurrentScene(sceneEdition));
+		sceneInitiale.button.add(ButtonPdp1);
+
+		nameLabel = new Label(
+			new Point(500, 100),
+			"Name : " + name,
+			new Font("Arial", Font.BOLD, 26)
+		);
+		sceneInitiale.label.add(nameLabel);
+		sceneInitiale.label.add(new Label(
+			new Point(500, 145),
+			"Grade : " + grade,
+			new Font("Arial", Font.PLAIN, 22)
+		));
+		sceneInitiale.label.add(new Label(
+			new Point(500, 185),
+			"Highest Level : " + menu.core.topLvl,
+			new Font("Arial", Font.PLAIN, 22)
+		));
+
+		descriptionInitiale = new TextArea(
+			new Point(500, 230),
+			600,
+			270,
+			""
+		);
+		descriptionInitiale.setEditable(false);
+		sceneInitiale.text.add(descriptionInitiale);
 	}
-	
-	private void SetPdpScene() {
-		// Sprite
-		SpritePdp = new Sprite(new Point(70,50), 160, 160, Pdp);
-		
-		scenePdp.sprite.add(new Sprite(new Point(0,0), 300, 300, Asset.GetIm("Yellow")));
-		scenePdp.sprite.add(SpritePdp);
-		
-		// Button
-		Button bX = new Button(new Point(0,0), 50, 30, "X");
-		bX.AddEvent(eventManager.SwitchCurrentScene(sceneStatistique));
-		scenePdp.button.add(bX);
-		
-		Button bLeft = new Button(new Point(10,120), 50, 50, "<");
-		Button bRight = new Button(new Point(240,120), 50, 50, ">");
-		bLeft.AddEvent(eventManager.SwitchPdp(false));
-		bRight.AddEvent(eventManager.SwitchPdp(true));
-		scenePdp.button.add(bLeft);
-		scenePdp.button.add(bRight);
+
+	private void SetEditionScene()
+	{
+		AddTopBar(sceneEdition);
+
+		sceneEdition.sprite.add(new Sprite(
+			new Point(50, 100),
+			400,
+			400,
+			Pdp
+		));
+		SpritePdp = (Sprite) sceneEdition.sprite.get(0);
+
+		ButtonPdp2 = new Button(new Point(50, 100), 400, 400, Pdp);
+		ButtonPdp2.AddEvent(eventManager.SwitchCurrentScene(sceneEdition));
+		sceneEdition.button.add(ButtonPdp2);
+
+		Button buttonLeft = new Button(new Point(50, 520), 70, 50, "<");
+		buttonLeft.AddEvent(eventManager.SwitchPdp(false));
+		sceneEdition.button.add(buttonLeft);
+
+		Button buttonRight = new Button(new Point(380, 520), 70, 50, ">");
+		buttonRight.AddEvent(eventManager.SwitchPdp(true));
+		sceneEdition.button.add(buttonRight);
+
+		sceneEdition.label.add(new Label(
+			new Point(500, 100),
+			"Nom :",
+			new Font("Arial", Font.BOLD, 22)
+		));
+		pseudoEdition = new TextArea(
+			new Point(500, 140),
+			400,
+			40,
+			name
+		);
+		pseudoEdition.setFont(new Font("Arial", Font.PLAIN, 22));
+		pseudoEdition.setBackground(java.awt.Color.WHITE);
+		sceneEdition.text.add(pseudoEdition);
+
+		sceneEdition.label.add(new Label(
+			new Point(500, 200),
+			"Description :",
+			new Font("Arial", Font.BOLD, 22)
+		));
+		descriptionEdition = new TextArea(
+			new Point(500, 240),
+			600,
+			330,
+			""
+		);
+		sceneEdition.text.add(descriptionEdition);
 	}
-	
+
+	private void SetSecuriteScene()
+	{
+		AddTopBar(sceneSecurite);
+		sceneSecurite.label.add(new Label(
+			new Point(50, 100),
+			"Securite",
+			new Font("Arial", Font.BOLD, 30)
+		));
+	}
+
+	private void SetOptionsScene()
+	{
+		AddTopBar(sceneOptions);
+		sceneOptions.label.add(new Label(
+			new Point(50, 100),
+			"Options",
+			new Font("Arial", Font.BOLD, 30)
+		));
+	}
+
 	public void SetName(String name)
 	{
 		this.name = name;
 		nameLabel.ChangeLabel("Name : " + name);
-		currentScene = sceneIllustration;
+		pseudoEdition.setText(name);
+		currentScene = sceneInitiale;
+
 		if (menu != null)
 			menu.sceneMenu = currentScene;
+	}
+
+	private void SavePseudo()
+	{
+		String pseudo = pseudoEdition.GetContent().trim();
+		if (pseudo.isEmpty())
+		{
+			pseudoEdition.setText(name);
+			return;
+		}
+
+		name = pseudo;
+		nameLabel.ChangeLabel("Name : " + pseudo);
+		if (menu != null && menu.advance != null)
+			menu.advance.SetName(pseudo);
 	}
 
 	public BufferedImage GetProfileImage()
@@ -151,10 +238,35 @@ public class Profil
 		return Pdp;
 	}
 
+	public void SetProfileImage(BufferedImage image)
+	{
+		if (image == null)
+			return;
+
+		Pdp = image;
+		if (SpritePdp != null)
+			SpritePdp.ChangeIm(Pdp);
+		if (ButtonPdp1 != null)
+			ButtonPdp1.ChangeIm(Pdp);
+		if (ButtonPdp2 != null)
+			ButtonPdp2.ChangeIm(Pdp);
+		if (menu != null && menu.advance != null)
+			menu.advance.SetProfileImage(Pdp);
+	}
+
 	public void ChangeCurrentScene(SceneComponent scene)
 	{
 		if (scene == null)
 			return;
+
+		if (currentScene == sceneEdition)
+		{
+			descriptionInitiale.setText(descriptionEdition.GetContent());
+			SavePseudo();
+		}
+
+		if (scene == sceneEdition)
+			descriptionEdition.setText(descriptionInitiale.GetContent());
 
 		currentScene = scene;
 		if (menu != null)

@@ -191,9 +191,7 @@ public class MenuEvent
 	            index = menu.profil.listIm.size() - 1;
 
 	        // Changer uniquement l'image
-	        menu.profil.SpritePdp.ChangeIm(menu.profil.listIm.get(index));
-	        menu.profil.ButtonPdp1.ChangeIm(menu.profil.listIm.get(index));
-	        menu.profil.ButtonPdp2.ChangeIm(menu.profil.listIm.get(index));
+	        menu.profil.SetProfileImage(menu.profil.listIm.get(index));
 
 	        System.out.println(index);
 	    };

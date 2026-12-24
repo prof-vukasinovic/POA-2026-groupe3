@@ -2,6 +2,7 @@ package Menu.Advancement;
 
 import java.awt.Font;
 import java.awt.Point;
+import java.awt.image.BufferedImage;
 
 import Menu.Menu;
 import SceneComponent.*;
@@ -11,6 +12,7 @@ public class Advance
 	private Menu menu;
 	public SceneComponent scene;
 	private Label profileNameLabel;
+	private Button profileButton;
 
 	public int HighestLevel = 5;
 
@@ -41,7 +43,7 @@ public class Advance
 			scene.button.add(levelButton);
 		}
 
-		Button profileButton = new Button(
+		profileButton = new Button(
 			new Point(1700, 50),
 			200,
 			200,
@@ -61,5 +63,11 @@ public class Advance
 	public void SetName(String name)
 	{
 		profileNameLabel.ChangeLabel(name);
+	}
+
+	public void SetProfileImage(BufferedImage image)
+	{
+		if (image != null)
+			profileButton.ChangeIm(image);
 	}
 }
