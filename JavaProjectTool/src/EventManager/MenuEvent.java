@@ -39,6 +39,11 @@ public class MenuEvent
 		return () -> menu.ShowAdvance();
 	}
 
+	public Runnable ShowQuizz(int level)
+	{
+		return () -> menu.ShowQuizz(level);
+	}
+
 	public Runnable ShowOptionsSupportMessage()
 	{
 		return () -> menu.profil.SetOptionsMessage(

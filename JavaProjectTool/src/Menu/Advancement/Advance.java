@@ -3,6 +3,7 @@ package Menu.Advancement;
 import java.awt.Font;
 import java.awt.Point;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
 
 import Menu.Menu;
 import SceneComponent.*;
@@ -13,6 +14,7 @@ public class Advance
 	public SceneComponent scene;
 	private Label profileNameLabel;
 	private Button profileButton;
+	private ArrayList<Button> levelButtons;
 
 	public Advance(Menu menu)
 	{
@@ -23,6 +25,7 @@ public class Advance
 
 	private void SetScene()
 	{
+		levelButtons = new ArrayList<Button>();
 		scene.label.add(new Label(
 			new Point(30, 30),
 			"Niveaux",
@@ -38,7 +41,9 @@ public class Advance
 				"Niveau " + level
 			);
 			levelButton.setEnabled(level <= menu.HighestLevel);
+			levelButton.AddEvent(menu.eventManager.ShowQuizz(level));
 			scene.button.add(levelButton);
+			levelButtons.add(levelButton);
 		}
 
 		profileButton = new Button(
@@ -67,5 +72,21 @@ public class Advance
 	{
 		if (image != null)
 			profileButton.ChangeIm(image);
+	}
+
+	public void UnlockNextLevel(int completedLevel)
+	{
+		int nextLevel = completedLevel + 1;
+		if (nextLevel > 10)
+			return;
+
+		if (nextLevel > menu.HighestLevel)
+			menu.HighestLevel = nextLevel;
+
+		for (int i = 0; i < levelButtons.size(); i++)
+		{
+			int level = i + 1;
+			levelButtons.get(i).setEnabled(level <= menu.HighestLevel);
+		}
 	}
 }

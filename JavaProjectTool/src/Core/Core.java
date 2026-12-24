@@ -5,6 +5,7 @@ import java.util.Arrays;
 import Compilateur.Compilateur;
 import Input.Input;
 import Menu.Menu;
+import Menu.Quizz.Quizz;
 import Setting.InputConst;
 
 /*
@@ -17,6 +18,7 @@ public class Core
 	
 	public Menu menu;
 	public Compilateur compilateur;
+	public Quizz quizz;
 	
 	public CoreScene coreScene;
 	
@@ -25,6 +27,7 @@ public class Core
 		this.input = input;
 		
 		menu = new Menu(this);
+		quizz = menu.quizz;
 		compilateur = new Compilateur(this);
 		
 		coreScene = new CoreScene(this);

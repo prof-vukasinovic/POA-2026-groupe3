@@ -14,6 +14,7 @@ public class CoreScene
 	public enum Scene
 	{
 		MENU,
+		QUIZZ,
 		COMPILATEUR
 	}
 	
@@ -55,6 +56,10 @@ public class CoreScene
 			{
 				case MENU:
 					scene.add(core.menu.sceneMenu);
+					break;
+
+				case QUIZZ:
+					scene.add(core.quizz.scene);
 					break;
 					
 				case COMPILATEUR:

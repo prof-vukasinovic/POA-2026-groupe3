@@ -1,10 +1,12 @@
 package Menu;
 
 import Core.Core;
+import Core.CoreScene;
 import EventManager.MenuEvent;
 import Menu.Identifiant.Identifiant;
 import Menu.Profil.Profil;
 import Menu.Advancement.Advance;
+import Menu.Quizz.Quizz;
 import SceneComponent.SceneComponent;
 
 /*
@@ -21,6 +23,7 @@ public class Menu
 	public Identifiant identifiant;
 	public Profil profil;
 	public Advance advance;
+	public Quizz quizz;
 	
 	public int HighestLevel = 1;
 	
@@ -32,6 +35,7 @@ public class Menu
 		this.profil = new Profil(this);
 		this.identifiant = new Identifiant(this);
 		this.advance = new Advance(this);
+		this.quizz = new Quizz(this);
 		this.sceneMenu = this.identifiant.scene;
 		
 	}
@@ -40,24 +44,36 @@ public class Menu
 	{
 		this.identifiant.ResetFields();
 		this.sceneMenu = this.identifiant.scene;
+		this.core.coreScene.SetScenes(
+			java.util.Arrays.asList(CoreScene.Scene.MENU)
+		);
 	}
 
 	public void ShowProfil()
 	{
 		this.profil.SetName(this.identifiant.GetIdentification());
 		this.sceneMenu = this.profil.currentScene;
+		this.core.coreScene.SetScenes(
+			java.util.Arrays.asList(CoreScene.Scene.MENU)
+		);
 	}
 
 	public void ShowProfil(String name)
 	{
 		this.profil.SetName(name);
 		this.sceneMenu = this.profil.currentScene;
+		this.core.coreScene.SetScenes(
+			java.util.Arrays.asList(CoreScene.Scene.MENU)
+		);
 	}
 
 	public void ShowAdvance()
 	{
 		this.advance.SetName(this.identifiant.GetIdentification());
 		this.sceneMenu = this.advance.scene;
+		this.core.coreScene.SetScenes(
+			java.util.Arrays.asList(CoreScene.Scene.MENU)
+		);
 	}
 
 	public void ShowAdvance(String name)
@@ -65,6 +81,17 @@ public class Menu
 		this.profil.SetName(name);
 		this.advance.SetName(name);
 		this.sceneMenu = this.advance.scene;
+		this.core.coreScene.SetScenes(
+			java.util.Arrays.asList(CoreScene.Scene.MENU)
+		);
+	}
+
+	public void ShowQuizz(int level)
+	{
+		this.quizz.StartLevel(level);
+		this.core.coreScene.SetScenes(
+			java.util.Arrays.asList(CoreScene.Scene.QUIZZ)
+		);
 	}
 	
 }
