@@ -15,6 +15,8 @@ public class BanqueQuestions
 		creerNiveau1();
 		creerNiveau2();
 		creerNiveau3();
+		creerNiveau4();
+		creerNiveau5();
 	}
 
 	public ArrayList<Niveau> getNiveaux() { return niveaux; }
@@ -74,6 +76,39 @@ public class BanqueQuestions
 		n.ajouterQuestion(new QuestionATrou("Une classe utilise une interface avec le mot-clé ...", "Interface", 3, "implements"));
 
 		n.ajouterQuestion(new QuestionCorrection("Corrigez cette ligne :", "Interface", 3, "public class Lion extends Affichable", "public class Lion implements Affichable"));
+
+		niveaux.add(n);
+	}
+
+	private void creerNiveau4()
+	{
+		Niveau n = new Niveau(4, "Encapsulation");
+
+		ArrayList<String> choix = new ArrayList<String>();
+		choix.add("public");
+		choix.add("private");
+		choix.add("static");
+		n.ajouterQuestion(new QuestionQCM("Quel mot-clé met-on devant les attributs pour les protéger ?", "Encapsulation", 4, choix, 1));
+
+		n.ajouterQuestion(new QuestionATrou("Une méthode qui renvoie la valeur d'un attribut privé s'appelle un ...", "Encapsulation", 4, "getter"));
+
+		n.ajouterQuestion(new QuestionCorrection("Corrigez cette ligne :", "Encapsulation", 4, "public int getAge() { age; }", "public int getAge() { return age; }"));
+
+		niveaux.add(n);
+	}
+
+	private void creerNiveau5()
+	{
+		Niveau n = new Niveau(5, "Polymorphisme");
+
+		ArrayList<String> choix = new ArrayList<String>();
+		choix.add("Celle de la classe mère");
+		choix.add("Celle du type réel de l'objet");
+		n.ajouterQuestion(new QuestionQCM("Avec Animal a = new Lion(), quelle méthode crier() est appelée ?", "Polymorphisme", 5, choix, 1));
+
+		n.ajouterQuestion(new QuestionATrou("On écrit @... au-dessus d'une méthode redéfinie", "Polymorphisme", 5, "Override"));
+
+		n.ajouterQuestion(new QuestionCorrection("Corrigez cette ligne :", "Polymorphisme", 5, "Lion l = new Animal();", "Animal a = new Lion();"));
 
 		niveaux.add(n);
 	}
