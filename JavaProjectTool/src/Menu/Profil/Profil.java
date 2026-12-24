@@ -41,7 +41,7 @@ public class Profil
 		this.menu = menu;
 		this.eventManager = menu.eventManager;
 		this.name = "Moi";
-		SetGrade(menu.core.topLvl);
+		SetGrade(menu.advance.HighestLevel);
 
 		this.listIm = new ArrayList<BufferedImage>();
 		SetListImage();

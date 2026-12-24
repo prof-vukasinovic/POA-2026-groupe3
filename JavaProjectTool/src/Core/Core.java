@@ -16,9 +16,6 @@ public class Core
 	
 	private Input input;
 	
-	public int currentLvl;
-	public int topLvl;
-	
 	public Menu menu;
 	public Compilateur compilateur;
 	
