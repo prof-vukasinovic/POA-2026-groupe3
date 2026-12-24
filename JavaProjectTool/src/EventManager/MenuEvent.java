@@ -34,6 +34,14 @@ public class MenuEvent
 			return () -> menu.ShowProfil();
 	}
 
+	public Runnable ShowAdvance()
+	{
+		return () -> menu.ShowAdvance();
+	}
+	
+	/*
+	Identifiant
+	 */
 	public Runnable ValidateIdentifiant()
 	{
 		return () ->
@@ -57,7 +65,7 @@ public class MenuEvent
 			if (AccountIsValid(identification, password))
 			{
 				identifiant.SetErrorMessage("");
-				menu.ShowProfil(identification);
+				menu.ShowAdvance(identification);
 			}
 			else
 			{

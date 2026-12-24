@@ -1,50 +1,65 @@
 package Menu.Advancement;
 
-import SceneComponent.Button;
-
 import java.awt.Font;
 import java.awt.Point;
 
-import AssetManager.Asset;
-import Core.Core;
-import EventManager.AdvanceEvent;
+import Menu.Menu;
 import SceneComponent.*;
 
-	public class Advance 
-	{
-		private Core core;
-		private AdvanceEvent eventManager;
-		public SceneComponent scene;
-		
-		public int score;
-		public Label scoreLabel;
-		
-		public Advance(Core core) 
-		{
-			this.core = core;
-			eventManager = new AdvanceEvent(this);
-			scene = new SceneComponent();
-			
-			this.score = 0;
+public class Advance
+{
+	private Menu menu;
+	public SceneComponent scene;
+	private Label profileNameLabel;
 
-			SetScene();
-		}
-		
-		private void SetScene() 
-		{
-			// Sprite
-			scene.sprite.add(new Sprite(new Point(0,0), 300, 1000, Asset.GetIm("Blue")));
-			
-			// Button
-			Button b = new Button(new Point(100,500), 100, 50, Asset.GetIm("F1"));
-			b.AddEvent(eventManager.ChangeScore(10));
-			scene.button.add(b);
-			
-			// Label
-			this.scoreLabel = new Label(new Point(120,600), String.valueOf(score), new Font("Arial", Font.BOLD, 80));
-			
-			scene.label.add(new Label(new Point(80,450), "Ajouter 10 Points", new Font("Arial", Font.PLAIN, 20)));
-			scene.label.add(scoreLabel);
-		}
-		
+	public int HighestLevel = 5;
+
+	public Advance(Menu menu)
+	{
+		this.menu = menu;
+		this.scene = new SceneComponent();
+		SetScene();
 	}
+
+	private void SetScene()
+	{
+		scene.label.add(new Label(
+			new Point(30, 30),
+			"Niveaux",
+			new Font("Arial", Font.BOLD, 30)
+		));
+
+		for (int level = 1; level <= 10; level++)
+		{
+			Button levelButton = new Button(
+				new Point(30, 80 + (level - 1) * 70),
+				200,
+				50,
+				"Niveau " + level
+			);
+			levelButton.setEnabled(level <= HighestLevel);
+			scene.button.add(levelButton);
+		}
+
+		Button profileButton = new Button(
+			new Point(1700, 50),
+			200,
+			200,
+			menu.profil.GetProfileImage()
+		);
+		profileButton.AddEvent(menu.eventManager.ShowProfil());
+		scene.button.add(profileButton);
+
+		profileNameLabel = new Label(
+			new Point(1710, 260),
+			menu.profil.name,
+			new Font("Arial", Font.BOLD, 20)
+		);
+		scene.label.add(profileNameLabel);
+	}
+
+	public void SetName(String name)
+	{
+		profileNameLabel.ChangeLabel(name);
+	}
+}

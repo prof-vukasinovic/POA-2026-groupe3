@@ -29,6 +29,7 @@ public class Menu
 
 		this.profil = new Profil(this);
 		this.identifiant = new Identifiant(this);
+		this.advance = new Advance(this);
 		this.sceneMenu = this.identifiant.scene;
 		
 	}
@@ -48,6 +49,19 @@ public class Menu
 	{
 		this.profil.SetName(name);
 		this.sceneMenu = this.profil.currentScene;
+	}
+
+	public void ShowAdvance()
+	{
+		this.advance.SetName(this.identifiant.GetIdentification());
+		this.sceneMenu = this.advance.scene;
+	}
+
+	public void ShowAdvance(String name)
+	{
+		this.profil.SetName(name);
+		this.advance.SetName(name);
+		this.sceneMenu = this.advance.scene;
 	}
 	
 }

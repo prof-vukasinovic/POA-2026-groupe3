@@ -113,7 +113,7 @@ public class Profil
 		
 		Button identifiantButton = new Button(new Point(240,250), 50, 30, "X");
 		if (menu != null)
-			identifiantButton.AddEvent(menu.eventManager.ShowIdentifiant());
+			identifiantButton.AddEvent(menu.eventManager.ShowAdvance());
 		sceneStatistique.button.add(identifiantButton);
 	}
 	
@@ -144,6 +144,11 @@ public class Profil
 		currentScene = sceneIllustration;
 		if (menu != null)
 			menu.sceneMenu = currentScene;
+	}
+
+	public BufferedImage GetProfileImage()
+	{
+		return Pdp;
 	}
 
 	public void ChangeCurrentScene(SceneComponent scene)

@@ -6,7 +6,6 @@ import java.util.Arrays;
 import Compilateur.Compilateur;
 import Input.Input;
 import Menu.Menu;
-import Menu.Advancement.Advance;
 import Setting.InputConst;
 
 /*
@@ -20,7 +19,6 @@ public class Core
 	public int currentLvl;
 	public int topLvl;
 	
-	public Advance advance;
 	public Menu menu;
 	public Compilateur compilateur;
 	
@@ -33,7 +31,6 @@ public class Core
 		currentLvl = 1;
 		topLvl = Math.max(currentLvl, topLvl);
 		
-		advance = new Advance(this);
 		menu = new Menu(this);
 		compilateur = new Compilateur(this);
 		
