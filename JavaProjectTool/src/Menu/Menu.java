@@ -22,6 +22,8 @@ public class Menu
 	public Profil profil;
 	public Advance advance;
 	
+	public int HighestLevel = 1;
+	
 	public Menu(Core core)
 	{
 		this.core = core;

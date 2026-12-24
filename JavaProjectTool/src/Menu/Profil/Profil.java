@@ -41,7 +41,7 @@ public class Profil
 		this.menu = menu;
 		this.eventManager = menu.eventManager;
 		this.name = "Moi";
-		SetGrade(menu.advance.HighestLevel);
+		SetGrade(menu.HighestLevel);
 
 		this.listIm = new ArrayList<BufferedImage>();
 		SetListImage();
@@ -120,7 +120,7 @@ public class Profil
 		));
 		sceneInitiale.label.add(new Label(
 			new Point(500, 185),
-			"Highest Level : " + menu.core.topLvl,
+			"Highest Level : " + menu.HighestLevel,
 			new Font("Arial", Font.PLAIN, 22)
 		));
 

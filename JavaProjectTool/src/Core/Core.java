@@ -1,6 +1,5 @@
 package Core;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 
 import Compilateur.Compilateur;
@@ -24,9 +23,6 @@ public class Core
 	public Core(Input input) 
 	{
 		this.input = input;
-		
-		currentLvl = 1;
-		topLvl = Math.max(currentLvl, topLvl);
 		
 		menu = new Menu(this);
 		compilateur = new Compilateur(this);

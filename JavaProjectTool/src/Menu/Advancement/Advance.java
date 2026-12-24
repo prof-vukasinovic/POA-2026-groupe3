@@ -14,8 +14,6 @@ public class Advance
 	private Label profileNameLabel;
 	private Button profileButton;
 
-	public int HighestLevel = 5;
-
 	public Advance(Menu menu)
 	{
 		this.menu = menu;
@@ -39,7 +37,7 @@ public class Advance
 				50,
 				"Niveau " + level
 			);
-			levelButton.setEnabled(level <= HighestLevel);
+			levelButton.setEnabled(level <= menu.HighestLevel);
 			scene.button.add(levelButton);
 		}
 
