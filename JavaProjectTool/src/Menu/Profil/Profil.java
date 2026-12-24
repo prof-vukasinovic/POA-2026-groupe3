@@ -35,6 +35,7 @@ public class Profil
 	private TextArea descriptionInitiale;
 	private TextArea descriptionEdition;
 	private TextArea pseudoEdition;
+	private Label optionsMessage;
 
 	public Profil(Menu menu)
 	{
@@ -205,6 +206,30 @@ public class Profil
 			"Options",
 			new Font("Arial", Font.BOLD, 30)
 		));
+
+		Button supportButton = new Button(new Point(50, 180), 300, 60, "Support");
+		supportButton.AddEvent(eventManager.ShowOptionsSupportMessage());
+		sceneOptions.button.add(supportButton);
+
+		Button donationButton = new Button(new Point(50, 260), 300, 60, "Faire un Don");
+		donationButton.AddEvent(eventManager.ShowOptionsDonationMessage());
+		sceneOptions.button.add(donationButton);
+
+		Button disconnectButton = new Button(new Point(50, 340), 300, 60, "Deconnecter");
+		disconnectButton.AddEvent(eventManager.Disconnect());
+		sceneOptions.button.add(disconnectButton);
+
+		optionsMessage = new Label(
+			new Point(50, 430),
+			"",
+			new Font("Arial", Font.PLAIN, 18)
+		);
+		sceneOptions.label.add(optionsMessage);
+	}
+
+	public void SetOptionsMessage(String message)
+	{
+		optionsMessage.ChangeLabel(message);
 	}
 
 	public void SetName(String name)

@@ -38,6 +38,25 @@ public class MenuEvent
 	{
 		return () -> menu.ShowAdvance();
 	}
+
+	public Runnable ShowOptionsSupportMessage()
+	{
+		return () -> menu.profil.SetOptionsMessage(
+			"Le service support n'est pas disponible. Veuillez nous contacter ulterieurement."
+		);
+	}
+
+	public Runnable ShowOptionsDonationMessage()
+	{
+		return () -> menu.profil.SetOptionsMessage(
+			"Envoyer un don a : "
+		);
+	}
+
+	public Runnable Disconnect()
+	{
+		return () -> menu.ShowIdentifiant();
+	}
 	
 	/*
 	Identifiant

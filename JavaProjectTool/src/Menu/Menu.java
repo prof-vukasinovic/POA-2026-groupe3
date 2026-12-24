@@ -38,6 +38,7 @@ public class Menu
 
 	public void ShowIdentifiant()
 	{
+		this.identifiant.ResetFields();
 		this.sceneMenu = this.identifiant.scene;
 	}
 

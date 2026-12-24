@@ -84,4 +84,11 @@ public class Identifiant
 	{
 		return passwordInput.GetContent();
 	}
+
+	public void ResetFields()
+	{
+		identificationInput.setText("");
+		passwordInput.setText("");
+		SetErrorMessage("");
+	}
 }
