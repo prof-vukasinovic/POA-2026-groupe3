@@ -47,6 +47,7 @@ public class Quizz
 			ShowMissingLevel(levelNumber);
 			return;
 		}
+		niveau.recommencer(); // méthode de la classe Niveau , important pour que le score démarre à 0 !!
 
 		ShowQuestion();
 	}
