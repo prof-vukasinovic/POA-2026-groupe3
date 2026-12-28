@@ -47,9 +47,10 @@ public class Quizz
 			ShowMissingLevel(levelNumber);
 			return;
 		}
-
+		niveau.recommencer();
 		ShowQuestion();
-	}
+	}	
+	
 
 	private void ClearScene()
 	{
@@ -198,13 +199,14 @@ public class Quizz
 		scene.button.add(next);
 	}
 
-	public void NextQuestion()
-	{
+	public void NextQuestion(){
+		if (niveau == null || !resultDisplayed)
+			return;
+
 		questionIndex++;
 		resultDisplayed = false;
 
-		if (niveau != null && questionIndex >= niveau.getQuestions().size())
-		{
+		if (questionIndex >= niveau.getQuestions().size()){
 			ShowResult();
 			return;
 		}
@@ -219,7 +221,7 @@ public class Quizz
 
 		int score = niveau.getScore();
 		int total = niveau.getQuestions().size();
-		if (score == total)
+		if (total > 0 && score >= total)
 			menu.advance.UnlockNextLevel(niveau.getNumero());
 
 		scene.label.add(new Label(

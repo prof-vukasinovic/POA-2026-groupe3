@@ -23,7 +23,8 @@ public class QuestionCorrection extends Question
 		if (reponse == null)
 			return false;
 
-		// On compare sans tenir compte des espaces
-		return reponse.replace(" ", "").equals(codeCorrige.replace(" ", ""));
+
+		// On compare sans tenir compte des espaces, tabulations ni sauts de ligne
+		return reponse.replaceAll("\\s+", "").equals(codeCorrige.replaceAll("\\s+", ""));
 	}
 }
