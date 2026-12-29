@@ -69,6 +69,16 @@ public class Sauvegarde
 		return true;
 	}
 
+	public static boolean CreerCompte(String id, String password)
+	{
+		if (comptes.containsKey(id + ".password"))
+			return false;
+
+		comptes.setProperty(id + ".password", password);
+		Enregistrer();
+		return true;
+	}
+
 	public static String Lire(String cle, String defaut)
 	{
 		return comptes.getProperty(identifiant + "." + cle, defaut);

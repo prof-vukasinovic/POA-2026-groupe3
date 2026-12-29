@@ -105,6 +105,51 @@ public class MenuEvent
 	}
 
 	/*
+	Creation de compte
+	*/
+	public Runnable AfficherCreation()
+	{
+		return () -> menu.identifiant.AfficherCreation();
+	}
+
+	public Runnable CreerCompte()
+	{
+		return () ->
+		{
+			Identifiant identifiant = menu.identifiant;
+			String identification = identifiant.GetNouvelIdentifiant();
+			String password = identifiant.GetNouveauPassword();
+
+			if (!identification.matches("[A-Za-z0-9_-]+"))
+			{
+				identifiant.SetCreationErrorMessage("Identifiant : lettres, chiffres, _ ou - uniquement.");
+				return;
+			}
+
+			if (password.isEmpty())
+			{
+				identifiant.SetCreationErrorMessage("Veuillez saisir un mot de passe.");
+				return;
+			}
+
+			if (!password.equals(identifiant.GetConfirmationPassword()))
+			{
+				identifiant.SetCreationErrorMessage("Les mots de passe sont differents.");
+				return;
+			}
+
+			if (!Sauvegarde.CreerCompte(identification, password))
+			{
+				identifiant.SetCreationErrorMessage("Cet identifiant existe deja.");
+				return;
+			}
+
+			Sauvegarde.Connecter(identification, password);
+			menu.Connexion(identification);
+		};
+	}
+
+	/*
 	Profil
 	*/
 	public Runnable SwitchCurrentScene(SceneComponent scene)
