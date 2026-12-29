@@ -42,13 +42,5 @@ public class Core
 	public void Update() 
 	{
 		
-		if(input.mouse.click(InputConst.LEFT_CLICK))
-			System.out.println("click gauche");
-		if(input.mouse.click(InputConst.RIGHT_CLICK))
-			System.out.println("click droit");
-		if(input.mouse.click(InputConst.WHEEL_CLICK))
-			System.out.println("click molette");
-		if(input.keys.pressed(InputConst.ENTER))
-			System.out.println("entré");
 	}
 }
