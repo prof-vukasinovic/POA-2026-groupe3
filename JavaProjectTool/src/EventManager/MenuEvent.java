@@ -3,7 +3,7 @@ package EventManager;
 import Menu.Menu;
 import Menu.Identifiant.Identifiant;
 import SceneComponent.SceneComponent;
-import SaveData.IdentificationValidator;
+import SaveData.Sauvegarde;
 
 public class MenuEvent
 {
@@ -32,6 +32,15 @@ public class MenuEvent
 		return () -> menu.ShowAdvance();
 	}
 
+	public Runnable SaveAndShowAdvance()
+	{
+		return () ->
+		{
+			menu.profil.Enregistrer();
+			menu.ShowAdvance();
+		};
+	}
+
 	public Runnable ShowQuizz(int level)
 	{
 		return () -> menu.ShowQuizz(level);
@@ -53,7 +62,11 @@ public class MenuEvent
 
 	public Runnable Disconnect()
 	{
-		return () -> menu.ShowIdentifiant();
+		return () ->
+		{
+			menu.profil.Enregistrer();
+			menu.ShowIdentifiant();
+		};
 	}
 	
 	/*
@@ -79,10 +92,10 @@ public class MenuEvent
 				return;
 			}
 
-			if (IdentificationValidator.Validate(identification, password))
+			if (Sauvegarde.Connecter(identification, password))
 			{
 				identifiant.SetErrorMessage("");
-				menu.ShowAdvance(identification);
+				menu.Connexion(identification);
 			}
 			else
 			{
@@ -124,8 +137,7 @@ public class MenuEvent
 
 	        // Changer uniquement l'image
 	        menu.profil.SetProfileImage(menu.profil.listIm.get(index));
-
-	        System.out.println(index);
+	        menu.profil.Enregistrer();
 	    };
 	}
 }
