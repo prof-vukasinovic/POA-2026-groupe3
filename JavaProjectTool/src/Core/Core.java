@@ -5,13 +5,13 @@ import java.util.Arrays;
 import Compilateur.Compilateur;
 import Input.Input;
 import Menu.Menu;
-import Menu.Quizz.Quizz;
+import Quizz.Quizz;
 import Setting.InputConst;
 
 /*
  * Corp du jeu
  */
-public class Core 
+public class Core implements Quizz.Callbacks
 {
 	
 	private Input input;
@@ -27,7 +27,7 @@ public class Core
 		this.input = input;
 		
 		menu = new Menu(this);
-		quizz = menu.quizz;
+		quizz = new Quizz(this);
 		compilateur = new Compilateur(this);
 		
 		coreScene = new CoreScene(this);
@@ -36,6 +36,24 @@ public class Core
 						CoreScene.Scene.MENU
 					)
 			);
+	}
+
+	public void StartQuizz(int level)
+	{
+			quizz.StartLevel(level);
+			coreScene.SetScenes(Arrays.asList(CoreScene.Scene.QUIZZ));
+	}
+
+	@Override
+	public void OnQuizFinished()
+	{
+			menu.ShowAdvance();
+	}
+
+	@Override
+	public void OnLevelCompleted(int level)
+	{
+			menu.advance.UnlockNextLevel(level);
 	}
 	
 	// Boucle de mise a jour

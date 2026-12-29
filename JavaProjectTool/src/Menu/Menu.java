@@ -6,7 +6,6 @@ import EventManager.MenuEvent;
 import Menu.Identifiant.Identifiant;
 import Menu.Profil.Profil;
 import Menu.Advancement.Advance;
-import Menu.Quizz.Quizz;
 import SceneComponent.SceneComponent;
 
 /*
@@ -23,7 +22,6 @@ public class Menu
 	public Identifiant identifiant;
 	public Profil profil;
 	public Advance advance;
-	public Quizz quizz;
 	
 	public int HighestLevel = 1;
 	
@@ -35,7 +33,6 @@ public class Menu
 		this.profil = new Profil(this);
 		this.identifiant = new Identifiant(this);
 		this.advance = new Advance(this);
-		this.quizz = new Quizz(this);
 		this.sceneMenu = this.identifiant.scene;
 		
 	}
@@ -88,10 +85,7 @@ public class Menu
 
 	public void ShowQuizz(int level)
 	{
-		this.quizz.StartLevel(level);
-		this.core.coreScene.SetScenes(
-			java.util.Arrays.asList(CoreScene.Scene.QUIZZ)
-		);
+		this.core.StartQuizz(level);
 	}
 	
 }
