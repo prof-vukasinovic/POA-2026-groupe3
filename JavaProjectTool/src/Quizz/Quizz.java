@@ -1,17 +1,22 @@
-package Menu.Quizz;
+package Quizz;
 
 import java.awt.Font;
 import java.awt.Point;
 import java.util.ArrayList;
 
 import EventManager.QuizzEvent;
-import Menu.Menu;
 import Question.*;
 import SceneComponent.*;
 
 public class Quizz
 {
-	private Menu menu;
+	public interface Callbacks
+	{
+		void OnQuizFinished();
+		void OnLevelCompleted(int level);
+	}
+
+	private Callbacks callbacks;
 	private BanqueQuestions banque;
 	private QuizzEvent eventManager;
 
@@ -21,9 +26,9 @@ public class Quizz
 	private TextArea answerInput;
 	private boolean resultDisplayed;
 
-	public Quizz(Menu menu)
+	public Quizz(Callbacks callbacks)
 	{
-		this.menu = menu;
+		this.callbacks = callbacks;
 		this.banque = new BanqueQuestions();
 		this.eventManager = new QuizzEvent(this);
 		this.scene = new SceneComponent();
@@ -31,9 +36,9 @@ public class Quizz
 		this.resultDisplayed = false;
 	}
 
-	public Menu GetMenu()
+	public void Quit()
 	{
-		return menu;
+		callbacks.OnQuizFinished();
 	}
 
 	public void StartLevel(int levelNumber)
@@ -222,8 +227,7 @@ public class Quizz
 		int score = niveau.getScore();
 		int total = niveau.getQuestions().size();
 		if (total > 0 && score >= total)
-			menu.advance.UnlockNextLevel(niveau.getNumero());
-
+			callbacks.OnLevelCompleted(niveau.getNumero());
 		scene.label.add(new Label(
 			new Point(100, 100),
 			"Score : " + score + " / " + total,
