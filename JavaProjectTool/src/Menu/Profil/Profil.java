@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import AssetManager.Asset;
 import EventManager.MenuEvent;
 import Menu.Menu;
+import SaveData.Sauvegarde;
 import SceneComponent.*;
 
 public class Profil
@@ -32,6 +33,8 @@ public class Profil
 
 	private Menu menu;
 	private Label nameLabel;
+	private Label gradeLabel;
+	private Label levelLabel;
 	private TextArea descriptionInitiale;
 	private TextArea descriptionEdition;
 	private TextArea pseudoEdition;
@@ -80,7 +83,7 @@ public class Profil
 	private void AddTopBar(SceneComponent scene)
 	{
 		Button buttonQuitter = new Button(new Point(20, 10), 70, 40, "X");
-		buttonQuitter.AddEvent(eventManager.ShowAdvance());
+		buttonQuitter.AddEvent(eventManager.SaveAndShowAdvance());
 		scene.button.add(buttonQuitter);
 
 		Button buttonAccueil = new Button(new Point(110, 10), 150, 40, "Accueil");
@@ -114,16 +117,18 @@ public class Profil
 			new Font("Arial", Font.BOLD, 26)
 		);
 		sceneInitiale.label.add(nameLabel);
-		sceneInitiale.label.add(new Label(
+		gradeLabel = new Label(
 			new Point(500, 145),
 			"Grade : " + grade,
 			new Font("Arial", Font.PLAIN, 22)
-		));
-		sceneInitiale.label.add(new Label(
+		);
+		sceneInitiale.label.add(gradeLabel);
+		levelLabel = new Label(
 			new Point(500, 185),
 			"Highest Level : " + menu.HighestLevel,
 			new Font("Arial", Font.PLAIN, 22)
-		));
+		);
+		sceneInitiale.label.add(levelLabel);
 
 		descriptionInitiale = new TextArea(
 			new Point(500, 230),
@@ -232,30 +237,49 @@ public class Profil
 		optionsMessage.ChangeLabel(message);
 	}
 
-	public void SetName(String name)
+	// Charge les donnees du compte connecte
+	public void Charger(String identification)
 	{
-		this.name = name;
-		nameLabel.ChangeLabel("Name : " + name);
-		pseudoEdition.setText(name);
-		currentScene = sceneInitiale;
+		name = Sauvegarde.Lire("nom", identification);
+		String description = Sauvegarde.Lire("description", "");
+		menu.HighestLevel = Sauvegarde.LireNombre("niveau", 1);
 
-		if (menu != null)
-			menu.sceneMenu = currentScene;
+		int pdpId = Sauvegarde.LireNombre("pdp", 0);
+		if (pdpId < 0 || pdpId >= listIm.size())
+			pdpId = 0;
+		SetProfileImage(listIm.get(pdpId));
+
+		pseudoEdition.setText(name);
+		descriptionInitiale.setText(description);
+		descriptionEdition.setText(description);
 	}
 
-	private void SavePseudo()
+	// Revient a l'accueil du profil avec des informations a jour
+	public void Afficher()
+	{
+		SetGrade(menu.HighestLevel);
+		nameLabel.ChangeLabel("Name : " + name);
+		gradeLabel.ChangeLabel("Grade : " + grade);
+		levelLabel.ChangeLabel("Highest Level : " + menu.HighestLevel);
+		currentScene = sceneInitiale;
+	}
+
+	public void Enregistrer()
 	{
 		String pseudo = pseudoEdition.GetContent().trim();
-		if (pseudo.isEmpty())
-		{
-			pseudoEdition.setText(name);
-			return;
-		}
+		if (!pseudo.isEmpty())
+			name = pseudo;
 
-		name = pseudo;
-		nameLabel.ChangeLabel("Name : " + pseudo);
-		if (menu != null && menu.advance != null)
-			menu.advance.SetName(pseudo);
+		String description = descriptionEdition.GetContent();
+
+		pseudoEdition.setText(name);
+		nameLabel.ChangeLabel("Name : " + name);
+		descriptionInitiale.setText(description);
+		menu.advance.SetName(name);
+
+		Sauvegarde.Ecrire("nom", name);
+		Sauvegarde.Ecrire("description", description);
+		Sauvegarde.Ecrire("pdp", listIm.indexOf(Pdp));
 	}
 
 	public BufferedImage GetProfileImage()
@@ -285,10 +309,7 @@ public class Profil
 			return;
 
 		if (currentScene == sceneEdition)
-		{
-			descriptionInitiale.setText(descriptionEdition.GetContent());
-			SavePseudo();
-		}
+			Enregistrer();
 
 		if (scene == sceneEdition)
 			descriptionEdition.setText(descriptionInitiale.GetContent());

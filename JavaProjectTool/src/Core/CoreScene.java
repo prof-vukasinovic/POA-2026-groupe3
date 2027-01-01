@@ -3,6 +3,7 @@ package Core;
 import java.util.ArrayList;
 import java.util.List;
 
+import Quizz.Quizz;
 import SceneComponent.SceneComponent;
 
 /*

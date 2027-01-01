@@ -6,6 +6,7 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
 import Menu.Menu;
+import SaveData.Sauvegarde;
 import SceneComponent.*;
 
 public class Advance
@@ -81,12 +82,18 @@ public class Advance
 			return;
 
 		if (nextLevel > menu.HighestLevel)
-			menu.HighestLevel = nextLevel;
-
-		for (int i = 0; i < levelButtons.size(); i++)
 		{
-			int level = i + 1;
-			levelButtons.get(i).setEnabled(level <= menu.HighestLevel);
+			menu.HighestLevel = nextLevel;
+			Sauvegarde.Ecrire("niveau", nextLevel);
 		}
+
+		Actualiser();
+	}
+
+	// Active les boutons jusqu'au niveau debloque
+	public void Actualiser()
+	{
+		for (int i = 0; i < levelButtons.size(); i++)
+			levelButtons.get(i).setEnabled(i < menu.HighestLevel);
 	}
 }

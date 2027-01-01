@@ -1,16 +1,9 @@
 package EventManager;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-
 import Menu.Menu;
 import Menu.Identifiant.Identifiant;
 import SceneComponent.SceneComponent;
+import SaveData.Sauvegarde;
 
 public class MenuEvent
 {
@@ -39,6 +32,15 @@ public class MenuEvent
 		return () -> menu.ShowAdvance();
 	}
 
+	public Runnable SaveAndShowAdvance()
+	{
+		return () ->
+		{
+			menu.profil.Enregistrer();
+			menu.ShowAdvance();
+		};
+	}
+
 	public Runnable ShowQuizz(int level)
 	{
 		return () -> menu.ShowQuizz(level);
@@ -60,7 +62,11 @@ public class MenuEvent
 
 	public Runnable Disconnect()
 	{
-		return () -> menu.ShowIdentifiant();
+		return () ->
+		{
+			menu.profil.Enregistrer();
+			menu.ShowIdentifiant();
+		};
 	}
 	
 	/*
@@ -86,10 +92,10 @@ public class MenuEvent
 				return;
 			}
 
-			if (AccountIsValid(identification, password))
+			if (Sauvegarde.Connecter(identification, password))
 			{
 				identifiant.SetErrorMessage("");
-				menu.ShowAdvance(identification);
+				menu.Connexion(identification);
 			}
 			else
 			{
@@ -98,89 +104,49 @@ public class MenuEvent
 		};
 	}
 
-	private boolean AccountIsValid(String identification, String password)
+	/*
+	Creation de compte
+	*/
+	public Runnable AfficherCreation()
 	{
-		InputStream resource = Identifiant.class.getResourceAsStream("secret.txt");
-		if (resource != null)
-		{
-			try (BufferedReader reader = new BufferedReader(
-				new InputStreamReader(resource, StandardCharsets.UTF_8)
-			))
-			{
-				if (ReadAccounts(reader, identification, password))
-					return true;
-			}
-			catch (IOException e)
-			{
-				menu.identifiant.SetErrorMessage("Impossible d'acceder au fichier des identifiants.");
-				return false;
-			}
-		}
-
-		Path accountFile = FindAccountFile();
-		if (accountFile == null)
-		{
-			menu.identifiant.SetErrorMessage("Le fichier secret.txt est introuvable.");
-			return false;
-		}
-
-		try (BufferedReader reader = Files.newBufferedReader(
-			accountFile,
-			StandardCharsets.UTF_8
-		))
-		{
-			return ReadAccounts(reader, identification, password);
-		}
-		catch (IOException e)
-		{
-			menu.identifiant.SetErrorMessage("Impossible d'acceder au fichier des identifiants.");
-			return false;
-		}
+		return () -> menu.identifiant.AfficherCreation();
 	}
 
-	private boolean ReadAccounts(BufferedReader reader, String identification, String password)
-		throws IOException
+	public Runnable CreerCompte()
 	{
-		String line;
-		while ((line = reader.readLine()) != null)
+		return () ->
 		{
-			line = line.trim();
-			if (line.isEmpty())
-				continue;
+			Identifiant identifiant = menu.identifiant;
+			String identification = identifiant.GetNouvelIdentifiant();
+			String password = identifiant.GetNouveauPassword();
 
-			String[] account = line.split("\\s+", 2);
-			if (account.length != 2)
-				continue;
+			if (!identification.matches("[A-Za-z0-9_-]+"))
+			{
+				identifiant.SetCreationErrorMessage("Identifiant : lettres, chiffres, _ ou - uniquement.");
+				return;
+			}
 
-			String savedIdentification = account[0].trim();
-			String savedPassword = account[1].trim();
+			if (password.isEmpty())
+			{
+				identifiant.SetCreationErrorMessage("Veuillez saisir un mot de passe.");
+				return;
+			}
 
-			if (savedIdentification.equals(identification) &&
-				savedPassword.equals(password))
-				return true;
-		}
+			if (!password.equals(identifiant.GetConfirmationPassword()))
+			{
+				identifiant.SetCreationErrorMessage("Les mots de passe sont differents.");
+				return;
+			}
 
-		return false;
-	}
+			if (!Sauvegarde.CreerCompte(identification, password))
+			{
+				identifiant.SetCreationErrorMessage("Cet identifiant existe deja.");
+				return;
+			}
 
-	private Path FindAccountFile()
-	{
-		Path workingDirectory = Path.of(System.getProperty("user.dir"));
-		Path[] candidates =
-		{
-			workingDirectory.resolve("src").resolve("Menu").resolve("Identifiant").resolve("secret.txt"),
-			workingDirectory.resolve("JavaProjectTool").resolve("src").resolve("Menu").resolve("Identifiant").resolve("secret.txt"),
-			workingDirectory.resolve("Menu").resolve("Identifiant").resolve("secret.txt"),
-			workingDirectory.resolve("secret.txt")
+			Sauvegarde.Connecter(identification, password);
+			menu.Connexion(identification);
 		};
-
-		for (Path candidate : candidates)
-		{
-			if (Files.exists(candidate))
-				return candidate;
-		}
-
-		return null;
 	}
 
 	/*
@@ -216,8 +182,7 @@ public class MenuEvent
 
 	        // Changer uniquement l'image
 	        menu.profil.SetProfileImage(menu.profil.listIm.get(index));
-
-	        System.out.println(index);
+	        menu.profil.Enregistrer();
 	    };
 	}
 }

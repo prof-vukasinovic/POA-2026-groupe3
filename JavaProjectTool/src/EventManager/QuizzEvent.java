@@ -1,6 +1,6 @@
 package EventManager;
 
-import Menu.Quizz.Quizz;
+import Quizz.Quizz;
 
 public class QuizzEvent
 {
@@ -28,6 +28,6 @@ public class QuizzEvent
 
 	public Runnable Quit()
 	{
-		return () -> quizz.GetMenu().ShowAdvance();
+		return () -> quizz.Quit();
 	}
 }
