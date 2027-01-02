@@ -37,9 +37,9 @@ public class BanqueQuestions
 
 		ArrayList<String> choix = new ArrayList<String>();
 		choix.add("implements");
-		choix.add("extends");
 		choix.add("super");
-		n.ajouterQuestion(new QuestionQCM("Quel mot-clé permet d'hériter d'une classe ?", "Héritage", 1, choix, 1));
+		choix.add("extends");
+		n.ajouterQuestion(new QuestionQCM("Quel mot-clé permet d'hériter d'une classe ?", "Héritage", 1, choix, 2));
 
 		n.ajouterQuestion(new QuestionATrou("Dans le constructeur de la classe fille, on appelle le constructeur de la mère avec ...(...)", "Héritage", 1, "super"));
 
@@ -53,9 +53,9 @@ public class BanqueQuestions
 		Niveau n = new Niveau(2, "Classe abstraite");
 
 		ArrayList<String> choix = new ArrayList<String>();
-		choix.add("Oui");
 		choix.add("Non");
-		n.ajouterQuestion(new QuestionQCM("Peut-on instancier une classe abstraite avec new ?", "Classe abstraite", 2, choix, 1));
+		choix.add("Oui");
+		n.ajouterQuestion(new QuestionQCM("Peut-on instancier une classe abstraite avec new ?", "Classe abstraite", 2, choix, 0));
 
 		n.ajouterQuestion(new QuestionATrou("Une méthode sans corps dans une classe abstraite est déclarée avec le mot-clé ...", "Classe abstraite", 2, "abstract"));
 
@@ -85,10 +85,10 @@ public class BanqueQuestions
 		Niveau n = new Niveau(4, "Encapsulation");
 
 		ArrayList<String> choix = new ArrayList<String>();
-		choix.add("public");
 		choix.add("private");
+		choix.add("public");
 		choix.add("static");
-		n.ajouterQuestion(new QuestionQCM("Quel mot-clé met-on devant les attributs pour les protéger ?", "Encapsulation", 4, choix, 1));
+		n.ajouterQuestion(new QuestionQCM("Quel mot-clé met-on devant les attributs pour les protéger ?", "Encapsulation", 4, choix, 0));
 
 		n.ajouterQuestion(new QuestionATrou("Une méthode qui renvoie la valeur d'un attribut privé s'appelle un ...", "Encapsulation", 4, "getter"));
 
